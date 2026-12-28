@@ -1,0 +1,125 @@
+:root[data-bs-theme="light"] {
+    --background: #f4f6fb;
+    --navbg: #57627f;
+    --hero: linear-gradient(135deg, #3673d1, #7a9fde);;
+    --bubble: #ffffff;
+    --browser-bar: #e8eaf0;;
+    --phone: #5d88bf;
+}
+
+:root[data-bs-theme="dark"] {
+    --background: #282e3c;
+    --navbg: #131721;
+    --hero: linear-gradient(135deg,#0f2d5c,#1d5fd1);
+    --bubble: #2c2f35;
+    --browser-bar: #1b1e26;;
+    --phone: #10253f;
+}
+
+:root {
+    --Bebas: "Bebas Neue", sans-serif;
+    --Exo: "Exo", sans-serif;
+    --Inter: 'Inter', sans-serif;
+    --text: #e1e4ea;
+    --subtext: #adb2bb;
+}
+
+body {
+    background-color: var(--background);
+    font-family: var(--Inter);
+    line-height: 1.5;
+    color: var(--text);
+}
+
+.navbar {
+    background-color: var(--navbg);
+}
+
+.brand {
+    font-weight:700;
+    letter-spacing:.3px;
+}
+
+.hero {
+    background: var(--hero);
+    border-radius:1rem;
+}
+
+.hero h1 {
+    font-family: var(--Bebas);
+    letter-spacing: 1px;
+    line-height: 0.8;
+    font-weight: 400;
+    font-size: 70px;
+    color: var(--text);
+}
+
+.hero p {
+    font-size: 22px;
+    color: var(--subtext);
+}
+
+.phone {
+    max-width:380px;
+    background:#1b1b1f;
+    border-radius:2rem;
+    padding:1.2rem;
+    margin:auto;
+}
+
+.bubble {
+    background: var(--bubble);
+    border-radius:1rem;
+    padding:.8rem 1rem;
+}
+
+.browser {
+    border:1px solid #ccd;
+    border-radius:.6rem;
+    overflow:hidden;
+    background: var(--bubble);
+}
+
+.browser .bar {
+    background: var(--browser-bar);
+    padding:.5rem .8rem;
+    font-family:monospace;
+    font-size:.9rem;
+    word-break:break-all;
+}
+
+.mail {
+    border:1px solid #ccd;
+    border-radius:.6rem;
+    background: var(--bubble);
+}
+
+.call {
+    background: var(--phone);
+    border-radius:1rem;
+    padding:1.2rem;
+}
+
+.card {
+    border:0;
+    box-shadow:0 2px 10px rgba(20,40,90,.08);
+}
+
+#quiz-progress {
+    height:8px
+}
+
+#theme-toggle img {
+    width: 20px;
+    height: 20px;
+    transition: transform 0.3s ease, filter 0.3s ease;
+}
+
+#theme-toggle:hover img {
+    transform: scale(1.15) rotate(15deg);
+    filter: drop-shadow(0 0 6px rgba(255, 193, 7, 0.6));
+}
+
+#theme-toggle:active img {
+     transform: scale(0.95);
+ }
