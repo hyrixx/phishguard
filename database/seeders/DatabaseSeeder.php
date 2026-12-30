@@ -20,15 +20,6 @@ class DatabaseSeeder extends Seeder
             ]
         );
 
-//        User::updateOrCreate(['email' => 'demo@phishguard.test'],
-//            [
-//                'name' => 'Demo Student',
-//                'password' => Hash::make('password123'),
-//                'role' => 'user',
-//                'points' => 120
-//            ]
-//        );
-
         // [type, title, sender, url, content, is_scam, explanation]
         $scenarios = [
             ['sms', 'Account suspension SMS', 'NBE-Alert', null,
