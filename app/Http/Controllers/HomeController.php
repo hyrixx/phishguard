@@ -7,7 +7,6 @@ use App\Models\User;
 
 class HomeController extends Controller
 {
-    // Home page: count the active scenarios
     public function index()
     {
         $count = Scenario::where('active', true)->count();
@@ -15,7 +14,6 @@ class HomeController extends Controller
         return view('home', ['count' => $count]);
     }
 
-    // Top 10 players who have points
     public function leaderboard()
     {
         $users = User::where('role', 'user')

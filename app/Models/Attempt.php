@@ -18,14 +18,12 @@ class Attempt extends Model
         return $this->hasMany(AttemptAnswer::class);
     }
 
-    // 85% or more = Low risk, 60% or more = Medium, below that = High
     public static function riskLevel($score, $total)
     {
         $percent = $total > 0 ? $score / $total * 100 : 0;
         return $percent >= 85 ? 'Low' : ($percent >= 60 ? 'Medium' : 'High');
     }
 
-    // Bootstrap color name for the risk level
     public function riskColor()
     {
         return $this->risk_level == 'Low' ? 'success' :

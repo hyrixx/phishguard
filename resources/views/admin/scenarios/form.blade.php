@@ -1,4 +1,3 @@
-{{-- same form for new and edit --}}
 @extends('layouts.app')
 @section('title', 'Scenario')
 @section('content')

@@ -9,7 +9,6 @@ class AdminOnly
 {
     public function handle(Request $request, Closure $next)
     {
-        // Stop anyone who is not a logged-in admin
         if (!auth()->check() || !auth()->user()->isAdmin()) {
             abort(403, 'Admins only.');
         }

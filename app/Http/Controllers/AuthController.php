@@ -9,7 +9,6 @@ use Illuminate\Support\Facades\Hash;
 
 class AuthController extends Controller
 {
-    // Show the two forms
     public function showLogin()
     {
         return view('auth.login');
@@ -20,7 +19,6 @@ class AuthController extends Controller
         return view('auth.register');
     }
 
-    // Create a new account (the password is saved encrypted)
     public function register(Request $request)
     {
         $data = $request->validate([
@@ -40,15 +38,12 @@ class AuthController extends Controller
         return redirect()->route('dashboard');
     }
 
-    // Check the email and password
     public function login(Request $request)
     {
         $loginData = $request->validate([
             'email' => 'required|email',
             'password' => 'required',
         ]);
-
-        // was the remember me box ticked?
         $remember = $request->boolean('remember');
 
         if (Auth::attempt($loginData, $remember)) {
@@ -58,7 +53,6 @@ class AuthController extends Controller
         return back()->withErrors(['email' => 'Wrong email or password.'])->onlyInput('email');
     }
 
-    // Log the user out
     public function logout(Request $request)
     {
         Auth::logout();

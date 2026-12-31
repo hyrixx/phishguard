@@ -26,8 +26,8 @@ Route::middleware('auth')->group(function () {
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
-    Route::post('/quiz/start', [QuizController::class, 'start'])->name('quiz.start');
     Route::get('/quiz', [QuizController::class, 'show'])->name('quiz.show');
+    Route::post('/quiz/start', [QuizController::class, 'start'])->name('quiz.start');
     Route::post('/quiz/answer', [QuizController::class, 'answer'])->name('quiz.answer');
     Route::post('/quiz/next', [QuizController::class, 'next'])->name('quiz.next');
     Route::get('/quiz/result/{attempt}', [QuizController::class, 'result'])->name('quiz.result');

@@ -50,12 +50,6 @@
     </nav>
 
     <main class="container py-4">
-        @if (session('ok'))
-            <div class="alert alert-success">{{ session('ok') }}</div>
-        @endif
-        @if (session('error'))
-            <div class="alert alert-danger">{{ session('error') }}</div>
-        @endif
         @yield('content')
     </main>
 

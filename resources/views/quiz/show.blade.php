@@ -5,7 +5,6 @@
         $n = $quiz['i'] + 1;
         $fb = $quiz['feedback'];
 
-        // how much of the quiz is done
         $done = $n - 1;
         if ($fb) {
             $done = $n;

@@ -8,7 +8,6 @@ use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Validator;
 class ScenarioController extends Controller
 {
-    // Rules the form must follow (used by store and update)
     private function rules()
     {
         return [
@@ -22,21 +21,18 @@ class ScenarioController extends Controller
         ];
     }
 
-    // List the scenarios, 15 per page
     public function index()
     {
         $scenarios = Scenario::latest()->paginate(15);
         return view('admin.scenarios.index', ['scenarios' => $scenarios]);
     }
 
-    // Empty form
     public function create()
     {
         $new_scenario = new Scenario(['is_scam' => true, 'active' => true]);
         return view('admin.scenarios.form', ['scenario' => $new_scenario]);
     }
 
-    // Save a new scenario
     public function store(Request $request)
     {
         $data = $request->validate($this->rules());
@@ -45,7 +41,6 @@ class ScenarioController extends Controller
         return redirect()->route('admin.scenarios.index')->with('ok', 'Scenario created.');
     }
 
-    // Form filled with an existing scenario
     public function edit(Scenario $scenario)
     {
         return view('admin.scenarios.form', ['scenario' => $scenario]);
